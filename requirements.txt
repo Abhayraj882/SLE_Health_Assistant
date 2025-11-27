@@ -1,0 +1,11 @@
+streamlit>=1.22
+pandas
+sqlalchemy
+pymysql
+werkzeug
+bcrypt
+torch
+torchvision
+Pillow
+requests
+python-dotenv

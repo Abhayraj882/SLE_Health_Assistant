@@ -1,0 +1,2 @@
+CREATE DATABASE IF NOT EXISTS sle_app;
+USE sle_app;
