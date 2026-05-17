@@ -1,0 +1,16 @@
+Flask
+Flask-SQLAlchemy
+Flask-Migrate
+PyJWT
+python-dotenv
+Werkzeug
+flask-cors
+torch
+timm
+albumentations
+Pillow
+numpy
+scikit-learn
+tqdm
+torchcam
+google-generativeai

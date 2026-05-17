@@ -1,0 +1,389 @@
+<div class="bg-light">
+  <!-- Introduction Hero Section -->
+  <section class="hero-section bg-primary text-white">
+    <div class="container">
+      <div class="row align-items-center min-vh-100">
+        <div class="col-lg-6">
+          <div class="hero-content">
+            <h1 class="display-3 fw-bold mb-4">
+              AI-Powered SLE Health Assistant
+            </h1>
+            <p class="lead mb-4">
+              Revolutionizing the diagnosis and management of <strong>Systemic Lupus Erythematosus</strong> through 
+              cutting-edge artificial intelligence and personalized healthcare solutions.
+            </p>
+            <div class="hero-features">
+              <div class="d-flex align-items-center mb-3">
+                <i class="fas fa-brain fa-2x text-warning me-3"></i>
+                <span>AI-Driven Diagnostic Assistance</span>
+              </div>
+              <div class="d-flex align-items-center mb-3">
+                <i class="fas fa-chart-line fa-2x text-success me-3"></i>
+                <span>Personalized Treatment Tracking</span>
+              </div>
+              <div class="d-flex align-items-center mb-3">
+                <i class="fas fa-shield-alt fa-2x text-info me-3"></i>
+                <span>Secure Patient-Doctor Collaboration</span>
+              </div>
+            </div>
+            <div class="hero-buttons mt-5">
+              <button class="btn btn-light btn-lg me-3" (click)="openRegisterModal('patient')">
+                <i class="fas fa-user-plus me-2"></i>Get Started as Patient
+              </button>
+              <button class="btn btn-outline-light btn-lg" (click)="openLoginModal('doctor')">
+                <i class="fas fa-stethoscope me-2"></i>Doctor Login
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-image text-center">
+            <!-- CSS-based Medical 3D Visualization -->
+            <div class="medical-visualization">
+              <div class="dna-helix">
+                <div class="dna-strand"></div>
+                <div class="dna-strand"></div>
+              </div>
+              <div class="cell-structure">
+                <div class="cell-membrane"></div>
+                <div class="cell-nucleus"></div>
+                <div class="cell-organelle organelle-1"></div>
+                <div class="cell-organelle organelle-2"></div>
+                <div class="cell-organelle organelle-3"></div>
+              </div>
+              <div class="medical-icons">
+                <div class="medical-icon icon-1">
+                  <i class="fas fa-dna"></i>
+                </div>
+                <div class="medical-icon icon-2">
+                  <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="medical-icon icon-3">
+                  <i class="fas fa-microscope"></i>
+                </div>
+                <div class="medical-icon icon-4">
+                  <i class="fas fa-stethoscope"></i>
+                </div>
+              </div>
+              <div class="pulse-effect"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-text">Discover More</div>
+      <div class="scroll-arrow">
+        <i class="fas fa-chevron-down"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- Spacing Section -->
+  <div class="spacing-section py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+          <h3 class="text-primary mb-4">Bridging Technology and Healthcare</h3>
+          <p class="lead text-muted">
+            Our platform combines advanced AI algorithms with medical expertise to provide 
+            comprehensive care for Systemic Lupus Erythematosus patients.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">
+        <i class="fas fa-stethoscope me-2"></i>
+        SLE Health Assistant
+      </a>
+      <div class="navbar-nav ms-auto">
+        <ng-container *ngIf="!authService.isLoggedIn(); else loggedIn">
+          <button class="btn btn-outline-light me-2" (click)="openLoginModal('patient')">
+            Patient Login
+          </button>
+          <button class="btn btn-outline-light" (click)="openLoginModal('doctor')">
+            Doctor Login
+          </button>
+        </ng-container>
+        <ng-template #loggedIn>
+          <div class="d-flex align-items-center">
+            <span class="text-light me-3">
+              Welcome, {{ authService.getCurrentUser()?.first_name }}!
+              ({{ authService.getCurrentUser()?.user_type }})
+            </span>
+            <button class="btn btn-outline-light" (click)="logout()">
+              Logout
+            </button>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Access Sections -->
+  <section class="access-sections py-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <h1 class="display-4 fw-bold text-primary mb-4">
+            Comprehensive SLE Management
+          </h1>
+          <p class="lead mb-4">
+            Empowering patients and doctors with intelligent tools for better 
+            Systemic Lupus Erythematosus care and management.
+          </p>
+          <div class="row">
+            <div class="col-md-6 mb-4">
+              <div class="card h-100 border-0 shadow-sm card-hover">
+                <div class="card-body text-center p-4">
+                  <i class="fas fa-user-injured fa-3x text-primary mb-3"></i>
+                  <h5 class="card-title">For Patients</h5>
+                  <p class="card-text">
+                    Track your symptoms, upload medical files, and get personalized insights 
+                    about your SLE condition with AI-powered analysis.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 mb-4">
+              <div class="card h-100 border-0 shadow-sm card-hover">
+                <div class="card-body text-center p-4">
+                  <i class="fas fa-user-md fa-3x text-success mb-3"></i>
+                  <h5 class="card-title">For Doctors</h5>
+                  <p class="card-text">
+                    Access comprehensive patient data, provide accurate diagnoses, 
+                    and monitor treatment progress with advanced analytics.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card shadow-lg border-0">
+            <div class="card-body p-5">
+              <h3 class="text-center mb-4">Get Started Today</h3>
+              
+              <!-- Patient Access -->
+              <div class="card mb-4 border-primary card-hover">
+                <div class="card-body text-center">
+                  <i class="fas fa-user-injured fa-2x text-primary mb-3"></i>
+                  <h4 class="card-title">Patient Access</h4>
+                  <p class="card-text">Manage your health records and track symptoms</p>
+                  <div class="d-grid gap-2">
+                    <button class="btn btn-primary btn-lg" (click)="openLoginModal('patient')">
+                      Patient Login
+                    </button>
+                    <button class="btn btn-outline-primary" (click)="openRegisterModal('patient')">
+                      New Patient Sign Up
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Doctor Access -->
+              <div class="card border-success card-hover">
+                <div class="card-body text-center">
+                  <i class="fas fa-user-md fa-2x text-success mb-3"></i>
+                  <h4 class="card-title">Doctor Access</h4>
+                  <p class="card-text">Access patient records and provide diagnoses</p>
+                  <div class="d-grid gap-2">
+                    <button class="btn btn-success btn-lg" (click)="openLoginModal('doctor')">
+                      Doctor Login
+                    </button>
+                    <button class="btn btn-outline-success" (click)="openRegisterModal('doctor')">
+                      Doctor Registration
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section bg-white py-5">
+    <div class="container">
+      <div class="row text-center mb-5">
+        <div class="col-12">
+          <h2 class="display-5 fw-bold text-primary mb-3">Why Choose Our Platform?</h2>
+          <p class="lead text-muted">Advanced features designed specifically for SLE care</p>
+        </div>
+      </div>
+      <div class="row text-center">
+        <div class="col-lg-4 mb-5">
+          <div class="feature-icon mb-4">
+            <i class="fas fa-robot fa-3x text-primary"></i>
+          </div>
+          <h4 class="mb-3">AI-Powered Diagnosis</h4>
+          <p class="text-muted">
+            Advanced machine learning algorithms analyze symptoms and medical data 
+            to assist in accurate SLE diagnosis and treatment recommendations.
+          </p>
+        </div>
+        <div class="col-lg-4 mb-5">
+          <div class="feature-icon mb-4">
+            <i class="fas fa-chart-line fa-3x text-success"></i>
+          </div>
+          <h4 class="mb-3">Progress Tracking</h4>
+          <p class="text-muted">
+            Monitor disease progression, track treatment effectiveness, and visualize 
+            health trends over time with comprehensive analytics.
+          </p>
+        </div>
+        <div class="col-lg-4 mb-5">
+          <div class="feature-icon mb-4">
+            <i class="fas fa-shield-alt fa-3x text-warning"></i>
+          </div>
+          <h4 class="mb-3">Secure & Private</h4>
+          <p class="text-muted">
+            Your medical data is protected with enterprise-grade security, encryption, 
+            and compliance with healthcare privacy standards.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer bg-dark text-white pt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4">
+          <h5 class="fw-bold mb-3">
+            <i class="fas fa-stethoscope me-2"></i>
+            SLE Health Assistant
+          </h5>
+          <p class="text-light">
+            AI-Driven Personalized Health Assistant for Efficient Diagnosis and Management 
+            of Systemic Lupus Erythematosus. Transforming healthcare through technology.
+          </p>
+          <div class="social-links mt-4">
+            <a href="#" class="text-white me-3">
+              <i class="fab fa-linkedin fa-2x"></i>
+            </a>
+            <a href="#" class="text-white me-3">
+              <i class="fab fa-twitter fa-2x"></i>
+            </a>
+            <a href="#" class="text-white me-3">
+              <i class="fab fa-facebook fa-2x"></i>
+            </a>
+            <a href="#" class="text-white">
+              <i class="fab fa-github fa-2x"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 mb-4">
+          <h5 class="fw-bold mb-3">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2">
+              <a href="#" class="text-light text-decoration-none">Home</a>
+            </li>
+            <li class="mb-2">
+              <a href="#" class="text-light text-decoration-none">About Project</a>
+            </li>
+            <li class="mb-2">
+              <a href="#" class="text-light text-decoration-none">Features</a>
+            </li>
+            <li class="mb-2">
+              <a href="#" class="text-light text-decoration-none">Privacy Policy</a>
+            </li>
+            <li class="mb-2">
+              <a href="#" class="text-light text-decoration-none">Terms of Service</a>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-4 mb-4">
+          <h5 class="fw-bold mb-3">Contact Information</h5>
+          <ul class="list-unstyled">
+            <li class="mb-3">
+              <i class="fas fa-envelope me-2 text-primary"></i>
+              <span>contact@slehealth.com</span>
+            </li>
+            <li class="mb-3">
+              <i class="fas fa-phone me-2 text-success"></i>
+              <span>+1 (555) 123-HELP</span>
+            </li>
+            <li class="mb-3">
+              <i class="fas fa-map-marker-alt me-2 text-danger"></i>
+              <span>123 Healthcare Ave, Medical City</span>
+            </li>
+            <li class="mb-3">
+              <i class="fab fa-linkedin me-2 text-info"></i>
+              <span>linkedin.com/company/sle-health</span>
+            </li>
+            <li class="mb-3">
+              <i class="fas fa-clock me-2 text-warning"></i>
+              <span>Support: 24/7 Available</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <hr class="my-4 border-light">
+      
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <p class="mb-0 text-light">
+            &copy; 2024 SLE Health Assistant. All rights reserved.
+          </p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p class="mb-0 text-light">
+            Made with <i class="fas fa-heart text-danger"></i> for better healthcare
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div class="modal fade" [class.show]="showLoginModal" [style.display]="showLoginModal ? 'block' : 'none'">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">{{ modalUserType === 'patient' ? 'Patient' : 'Doctor' }} Login</h5>
+          <button type="button" class="btn-close" (click)="closeModals()"></button>
+        </div>
+        <div class="modal-body">
+          <app-login 
+            [userType]="modalUserType"
+            (success)="closeModals()"
+            (cancel)="closeModals()">
+          </app-login>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="modal fade" [class.show]="showRegisterModal" [style.display]="showRegisterModal ? 'block' : 'none'">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">{{ modalUserType === 'patient' ? 'Patient' : 'Doctor' }} Registration</h5>
+          <button type="button" class="btn-close" (click)="closeModals()"></button>
+        </div>
+        <div class="modal-body">
+          <app-register 
+            [userType]="modalUserType"
+            (success)="closeModals()"
+            (cancel)="closeModals()">
+          </app-register>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
